@@ -1,0 +1,30 @@
+import requests
+
+def test_get_users():
+    """验证 GET /users 返回10条用户数据，每条包含name和email"""
+    response = requests.get("https://jsonplaceholder.typicode.com/users")
+    # 验证接口返回状态码是200（成功）
+    assert response.status_code == 200
+    users = response.json()
+    # 验证返回10条用户数据
+    assert len(users) == 10, f"期望10条用户，实际返回{len(users)}条"
+    # 验证每条数据包含name和email字段
+    for user in users:
+        assert "name" in user, "缺少name字段"
+        assert "email" in user, "缺少email字段"
+
+def test_create_post():
+    """验证 POST /posts 能成功创建文章"""
+    data = {
+        "title": "测试标题",
+        "body": "测试内容",
+        "userId": 1
+    }
+    response = requests.post("https://jsonplaceholder.typicode.com/posts", json=data)
+    # 验证创建成功（状态码201）
+    assert response.status_code == 201
+    post = response.json()
+    # 验证返回的文章包含提交的内容
+    assert post["title"] == "测试标题"
+    assert post["body"] == "测试内容"
+    assert post["userId"] == 1
